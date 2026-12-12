@@ -5,9 +5,11 @@
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/src/app/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/src/sim/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/src/math/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/src/app/target" />
       <excludeFolder url="file://$MODULE_DIR$/src/sim/target" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
+      <excludeFolder url="file://$MODULE_DIR$/src/math/target" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
