@@ -63,6 +63,9 @@ impl Sim {
     }
 
     /// Advances simulation by 1 tick and updates the published tick
+    ///
+    /// Does not allocate new memory.
+    /// Intended to be run repeatedly to form a game-loop.
     pub fn update(&mut self) {
         step(&self.current, &mut self.next);
         std::mem::swap(&mut self.current, &mut self.next);
@@ -99,12 +102,15 @@ mod tests {
         assert_eq!(sim.current.positions[99], Vec2::new(9.0, -9.0));
     }
 
-    fn update() {
+    #[test]
+    fn update_advances_published_tick() {
         let mut sim = Sim::new(100);
-        sim.update();
+        for _ in 0..3 {
+            sim.update();
+        }
         assert_eq!(sim.soldier_max, 100);
-        assert_eq!(sim.current.tick, 1);
-        assert_eq!(sim.current.positions, sim.published_tick.positions());
-        assert_eq!(sim.current.facings, sim.published_tick.facings());
+        assert_eq!(sim.published().tick(), 3);
+        assert_eq!(sim.current.positions, sim.published().positions());
+        assert_eq!(sim.current.facings, sim.published().facings());
     }
 }
