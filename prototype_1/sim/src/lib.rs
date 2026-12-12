@@ -62,10 +62,11 @@ impl Sim {
         }
     }
 
-    /// Updates the current gamestate and advances the simulation by one tick.
+    /// Advances simulation by 1 tick and updates the published tick
     pub fn update(&mut self) {
         step(&self.current, &mut self.next);
         std::mem::swap(&mut self.current, &mut self.next);
+        self.published_tick.copy_from(&self.current);
     }
 
     pub fn published(&self) -> &PublishedTick {
@@ -96,5 +97,14 @@ mod tests {
         assert_eq!(sim.current.positions[9], Vec2::new(9.0, 0.0));
         assert_eq!(sim.current.positions[10], Vec2::new(0.0, -1.0));
         assert_eq!(sim.current.positions[99], Vec2::new(9.0, -9.0));
+    }
+
+    fn update() {
+        let mut sim = Sim::new(100);
+        sim.update();
+        assert_eq!(sim.soldier_max, 100);
+        assert_eq!(sim.current.tick, 1);
+        assert_eq!(sim.current.positions, sim.published_tick.positions());
+        assert_eq!(sim.current.facings, sim.published_tick.facings());
     }
 }
