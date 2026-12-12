@@ -17,7 +17,7 @@ pub struct Sim {
     next: GameState,
 
     /// Published Tick used by `app` for rendering
-    pub published_tick: PublishedTick,
+    published_tick: PublishedTick,
 }
 
 /// Information describing the current state of game.
